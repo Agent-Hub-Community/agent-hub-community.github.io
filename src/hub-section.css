@@ -57,7 +57,7 @@
 .hub-panel-title { display: flex; align-items: center; gap: 12px; font-size: 13px; color: #dfe4e9; }
 .hub-panel-title > span { font: 12px 'AgentHub Grotesk', var(--font-body); color: #7d8690; font-variant-numeric: tabular-nums; }
 .hub-panel-title svg { margin-left: auto; color: #5f6973; transition: color .25s, transform .35s; }
-.hub-weekly, .hub-agents { display: grid; gap: 14px; padding: 22px 24px; border: 1px solid #ffffff1c; border-radius: 6px; background: #04070bcc; transition: background .35s, border-color .35s; }
+.hub-weekly { display: grid; gap: 14px; padding: 22px 24px; border: 1px solid #ffffff1c; border-radius: 6px; background: #04070bcc; transition: background .35s, border-color .35s; }
 .hub-weekly:is(:hover, :focus-visible) { background: #0a1420; border-color: #ffffff2e; }
 .hub-weekly:is(:hover, :focus-visible) .hub-panel-title svg { color: #fff; transform: translate(2px, -2px); }
 .hub-weekly ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; counter-reset: weekly; }
@@ -76,27 +76,11 @@
 .hub-stats a:is(:hover, :focus-visible) .hub-stat-label svg { color: #fff; transform: translate(2px, -2px); }
 .hub-stat-note { font-size: 11px; line-height: 1.6; color: #7d8690; }
 
-.hub-bottom { display: grid; gap: 20px; }
 .hub-recent p { font-size: 11px; letter-spacing: .06em; color: #7d8690; }
 .hub-recent ul { list-style: none; margin: 10px 0 0; padding: 0; }
 .hub-recent a { display: flex; align-items: baseline; gap: 12px; min-height: 40px; padding: 9px 0; border-bottom: 1px solid #ffffff14; font-size: 13px; line-height: 1.55; color: #c8d0d8; transition: color .25s; }
 .hub-recent a:is(:hover, :focus-visible) { color: #fff; }
 .hub-recent a span { flex: none; width: 4.6em; font-size: 11px; color: #8fbbe0; }
-/* For agents: pick a prompt, read it whole, copy it. */
-.hub-agents-lead { font-size: 13px; line-height: 1.75; color: #a7afb8; }
-.hub-agents-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
-.hub-reveal { display: inline-flex; align-items: center; gap: 4px; min-height: 34px; padding: 0 2px; border: 0; background: none; color: #a7afb8; font: 12px var(--font-body); cursor: pointer; transition: color .25s; }
-.hub-reveal:is(:hover, :focus-visible) { color: #fff; }
-.hub-reveal svg { transition: transform .25s; }
-.hub-agents.is-open .hub-reveal svg { transform: rotate(180deg); }
-.hub-reveal:focus-visible { outline: 2px solid #afd2e6; outline-offset: 2px; }
-.hub-prompt[hidden] { display: none; }
-.hub-prompt { position: relative; padding: 14px 14px 14px 16px; border: 1px solid #ffffff14; border-left: 2px solid #7fd1a6; border-radius: 4px; background: #000; }
-.hub-prompt p { font: 13px/1.75 ui-monospace, 'SFMono-Regular', Menlo, Consolas, 'AgentHub Sans SC', monospace; color: #cfe3f5; word-break: break-all; user-select: all; }
-.hub-copy { display: inline-flex; align-items: center; gap: 6px; min-height: 34px; padding: 0 12px; border: 1px solid #ffffff2b; border-radius: 4px; background: #0a1420; color: #dfe4e9; font: 500 12px var(--font-body); cursor: pointer; white-space: nowrap; transition: background .25s, color .25s, border-color .25s; }
-.hub-copy:is(:hover, :focus-visible) { background: #f4f5f6; border-color: #f4f5f6; color: #000; }
-.hub-copy.is-done { border-color: #7fd1a666; color: #7fd1a6; background: transparent; }
-.hub-copy:focus-visible { outline: 2px solid #afd2e6; outline-offset: 2px; }
 :lang(en) .hub-intro { font-size: 15px; line-height: 1.8; }
 
 @media (max-width: 961px) {
@@ -112,7 +96,7 @@
   .hub-stats li:nth-child(3) { border-left: 0; }
   .hub-stats li:nth-child(3) a { padding-left: 0; }
   .hub-stats li:nth-child(n + 3) { border-top: 1px solid #ffffff14; }
-  .hub-weekly, .hub-agents { padding: 18px 16px; }
+  .hub-weekly { padding: 18px 16px; }
   .hub-search-field > svg { margin-left: 14px; }
   .hub-search-field input { padding: 0 10px; font-size: 16px; }
   .hub-search-field button { padding: 0 16px; }
@@ -136,7 +120,7 @@
   .hub-headlines a { padding-block: clamp(9px, 1.5vh, 15px); }
   .hub-actions { margin-top: clamp(16px, 3vh, 32px); }
   .hub-side { gap: clamp(10px, 1.6vh, 18px); }
-  .hub-weekly, .hub-agents { gap: clamp(8px, 1.4vh, 14px); padding: clamp(14px, 2.2vh, 22px) 22px; }
+  .hub-weekly { gap: clamp(8px, 1.4vh, 14px); padding: clamp(14px, 2.2vh, 22px) 22px; }
   .hub-stats a { padding-block: clamp(10px, 1.8vh, 18px); }
   .hub-recent li:nth-child(n + 4) { display: none; }
 }
@@ -152,7 +136,7 @@
   .hub-intro { line-height: 1.7; }
 }
 @media (min-width: 962px) and (max-height: 640px) {
-  .hub-intro, .hub-agents-lead { display: none; }
+  .hub-intro { display: none; }
   .hub-weekly li:nth-child(n + 3) { display: none; }
   .hub-dateline { margin-top: 12px; }
   .hub-actions { margin-top: 12px; }

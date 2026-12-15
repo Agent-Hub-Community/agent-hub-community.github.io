@@ -61,3 +61,19 @@
   .cinema-header .header-inner { gap: 8px; }
   .cinema-header .header-actions { gap: 8px; }
 }
+
+.module-header .nav .nav-agent { opacity: 1; color: var(--theme-pack-accent, #afd2f1); }
+html:has(#agent-dialog[open]) { overflow: hidden; }
+#agent-dialog { margin: auto; width: min(480px, calc(100vw - 32px)); padding: 0; border: 1px solid #ffffff21; border-radius: 16px; background: #12151a; color: #f4f5f6; }
+#agent-dialog::backdrop { background: #000a; }
+.agent-panel { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 16px; padding: clamp(16px, 4vw, 26px); }
+.agent-panel h2 { margin: 0; font-weight: 600; line-height: 1.4; font-size: 20px; }
+.agent-panel button { display: inline-flex; align-items: center; justify-content: center; min-width: 40px; min-height: 40px; border-radius: 8px; }
+.agent-panel button:hover { background: #ffffff12; }
+#agent-prompt { grid-column: 1 / -1; margin: 0; font-size: 15px; line-height: 1.8; color: #d4dbe4; overflow-wrap: anywhere; user-select: all; }
+.agent-panel .agent-copy { grid-column: 1 / -1; min-height: 44px; gap: 8px; padding-inline: 10px; background: var(--theme-pack-accent, #afd2f1); color: #090d12; font-weight: 600; font-size: 14px; }
+.agent-panel .agent-copy:hover { background: #f4f5f6; }
+@media (min-width: 961px) and (max-width: 1220px) {
+  .module-header .header-theme-pill { display: none; }
+  .module-header .nav { gap: 13px; }
+}

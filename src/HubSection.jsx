@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
-import { ArrowUpRight, Check, ChevronDown, Copy, Search } from 'lucide-react';
+import { ArrowUpRight, Search } from 'lucide-react';
 import { useHomeLanguage } from './HomeLanguage';
 import { useThemePack } from './ThemePack';
-import { HUB_SUMMARY, SITE, SKILL_SOURCE, sitePath } from './site-map';
+import { HUB_SUMMARY, SITE, sitePath } from './site-map';
 
 const fill = (text, values) => text.replace(/\{(\w+)\}/g, (_, key) => values[key] ?? '');
 const dotted = date => (date || '').replaceAll('-', '.');
@@ -27,44 +27,6 @@ function Figure({ value, run, locale }) {
     return () => { cancelAnimationFrame(frame); clearTimeout(settle); };
   }, [value, run]);
   return value == null ? '—' : (shown ?? value).toLocaleString(locale);
-}
-
-// The sentence that has a reader's own agent install the agenthub skill. It is collapsed by default: the card says
-// what it does and copies it in one click, and the full text opens on request. Where the clipboard is refused, the
-// text opens and is selected for copying by hand.
-function AgentPrompt({ text }) {
-  const [state, setState] = useState('idle');
-  const [open, setOpen] = useState(false);
-  const body = useRef(null);
-  const prompt = fill(text.installPrompt, { skill: SKILL_SOURCE });
-  useEffect(() => {
-    if (state !== 'copied') return;
-    const reset = setTimeout(() => setState('idle'), 2400);
-    return () => clearTimeout(reset);
-  }, [state]);
-  useEffect(() => {
-    if (state !== 'selected' || !body.current) return;
-    const range = document.createRange(); range.selectNodeContents(body.current);
-    const selection = getSelection(); selection.removeAllRanges(); selection.addRange(range);
-  }, [state, open]);
-  async function copy() {
-    try { await navigator.clipboard.writeText(prompt); setState('copied'); }
-    catch { setOpen(true); setState('selected'); }
-  }
-  return <div className={'hub-agents' + (open ? ' is-open' : '')}>
-    <span className="hub-panel-title">{text.agents}</span>
-    <p className="hub-agents-lead">{text.agentsLead}</p>
-    <div className="hub-agents-actions">
-      <button type="button" className={'hub-copy' + (state === 'copied' ? ' is-done' : '')} onClick={copy}>
-        {state === 'copied' ? <Check size={14} aria-hidden="true"/> : <Copy size={14} aria-hidden="true"/>}{state === 'copied' ? text.promptCopied : text.copyPrompt}
-      </button>
-      <button type="button" className="hub-reveal" aria-expanded={open} aria-controls="hub-install-prompt" onClick={() => { if (open) setState('idle'); setOpen(!open); }}>
-        {open ? text.hidePrompt : text.showPrompt}<ChevronDown size={14} aria-hidden="true"/>
-      </button>
-    </div>
-    <div className="hub-prompt" id="hub-install-prompt" hidden={!open}><p ref={body}>{prompt}</p></div>
-    {state === 'selected' && <p className="hub-stat-note" aria-live="polite">{text.promptSelected}</p>}
-  </div>;
 }
 
 // What the groups are discussing now, laid out like a front page: a dateline under two rules, one lead story,
@@ -173,13 +135,10 @@ export default function HubSection() {
           <span className="hub-stat-label">{item.id === 'opportunities' ? text.opportunities : label(item.id)}<ArrowUpRight size={13} aria-hidden="true"/></span>
         </a></li>)}</ul>
 
-        <div className="hub-bottom">
-          {hub?.library?.recent?.length > 0 && <div className="hub-recent">
-            <p>{text.recent}</p>
-            <ul lang="zh-CN">{hub.library.recent.map(item => <li key={item.path}><a href={item.path}><span lang={text.types?.[item.kind] ? 'en' : 'zh-CN'}>{typeName(item)}</span>{item.title}</a></li>)}</ul>
-          </div>}
-          <AgentPrompt text={text}/>
-        </div>
+        {hub?.library?.recent?.length > 0 && <div className="hub-recent">
+          <p>{text.recent}</p>
+          <ul lang="zh-CN">{hub.library.recent.map(item => <li key={item.path}><a href={item.path}><span lang={text.types?.[item.kind] ? 'en' : 'zh-CN'}>{typeName(item)}</span>{item.title}</a></li>)}</ul>
+        </div>}
       </div>
     </div>
   </section>;

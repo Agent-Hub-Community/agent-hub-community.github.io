@@ -44,12 +44,13 @@ export const HOME_COPY = {
       intro: '各群前一天的讨论，第二天整理成日报；每周再出一份周报。',
       readIssue: '阅读本期全部',
       unavailable: '最新一期暂时没有加载出来，可以直接打开日报阅读。',
-      agents: '给 Agent 读', weeklyFallback: '按周回看各群讨论与行业动向', recent: '资料库最近收录', quietLast: '最近一期 {date}：',
+      weeklyFallback: '按周回看各群讨论与行业动向', recent: '资料库最近收录', quietLast: '最近一期 {date}：',
       searchLabel: '搜索全站', searchPlaceholder: '搜日报、周报、资料与黑话', searchButton: '搜索',
       opportunities: '机会',
-      agentsLead: '发给你的 Agent，它会把 agenthub skill 装好。', copyPrompt: '复制安装 prompt', showPrompt: '查看内容', hidePrompt: '收起', promptCopied: '已复制', promptSelected: '已选中，按 ⌘C 或 Ctrl+C 复制',
-      // The same sentence as "方式 A" in the skills repository's README.
-      installPrompt: '把 AgentHub 装成你的 skill：下载 {skill} ，原样保存为你的用户级 skills 目录下的 agenthub/SKILL.md（Claude Code 是 ~/.claude/skills/agenthub/SKILL.md，Codex 是 ~/.agents/skills/agenthub/SKILL.md）。目录不存在就新建，已有旧版就覆盖。',
+    },
+    agent: {
+      title: '接入 Agent', close: '关闭', copy: '复制提示词', copied: '已复制', selected: '已选中，请手动复制',
+      prompt: '请读取 {skill} 并检查内容。支持 Skill 时安装为 agenthub，保留已有的本地修改；否则在本次会话按指南使用。请查最新一期 AgentHub 日报，用一条带原文链接的发现验证接入。',
     },
   },
   en: {
@@ -97,13 +98,15 @@ export const HOME_COPY = {
       intro: 'Each day’s discussions in the groups become the next day’s digest, and every week a review.',
       readIssue: 'Read the full issue',
       unavailable: 'The latest issue did not load. Open the daily to read it.',
-      agents: 'For agents', weeklyFallback: 'A weekly look back at every group', recent: 'Recently added to the library', quietLast: 'Last issue {date}: ',
+      weeklyFallback: 'A weekly look back at every group', recent: 'Recently added to the library', quietLast: 'Last issue {date}: ',
       searchLabel: 'Search the site', searchPlaceholder: 'Search digests, weeklies, the library and slang', searchButton: 'Search',
       opportunities: 'Openings',
       groups: { 'group-1': 'Group 1', 'group-2': 'Group 2', 'group-3': 'Group 3', 'group-4': 'Group 4', 'group-5': 'Group 5', external: 'External' },
       types: { paper: 'Paper', benchmark: 'Benchmark', dataset: 'Dataset', code: 'Repo', model: 'Model', tool: 'Tool', article: 'Article', video: 'Video' },
-      agentsLead: 'Send it to your agent and it installs the agenthub skill.', copyPrompt: 'Copy install prompt', showPrompt: 'Show it', hidePrompt: 'Hide', promptCopied: 'Copied', promptSelected: 'Selected. Press ⌘C or Ctrl+C to copy.',
-      installPrompt: 'Install Agent Hub as a skill: download {skill} and save it unchanged as agenthub/SKILL.md in your user-level skills directory (Claude Code: ~/.claude/skills/agenthub/SKILL.md; Codex: ~/.agents/skills/agenthub/SKILL.md). Create the directory if it does not exist, and overwrite any older version.',
+    },
+    agent: {
+      title: 'Connect agent', close: 'Close', copy: 'Copy prompt', copied: 'Copied', selected: 'Text selected. Copy it manually.',
+      prompt: 'Read {skill} and review its contents. If you support Skills, install it as agenthub and preserve any local edits. Otherwise follow the guide for this session. Verify access by sharing one finding from the latest AgentHub daily digest with a link to the original article.',
     },
   },
 };

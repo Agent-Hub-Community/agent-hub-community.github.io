@@ -20,7 +20,7 @@ export const SITE = {
   ],
   agents: [
     { id: 'llms', path: '/newspaper/llms.txt', zh: 'llms.txt', en: 'llms.txt' },
-    { id: 'skill', path: '/newspaper/agents/SKILL.md', zh: 'Agent Skill', en: 'Agent skill' },
+    { id: 'skill', path: '/newspaper/skill.md', zh: 'Agent Skill', en: 'Agent skill' },
     { id: 'atom', path: '/newspaper/feed.xml', zh: 'RSS / Atom', en: 'RSS / Atom' },
     { id: 'json', path: '/newspaper/feed.json', zh: 'JSON Feed', en: 'JSON Feed' },
   ],
@@ -36,8 +36,8 @@ export const sitePath = id => Object.values(SITE).flat().find(item => item.id ==
 // The primary header: the five reading sections, discussions, news, and about.
 export const PRIMARY = [...SITE.read.slice(0, 5), ...SITE.community.slice(0, 3)];
 
-// The agenthub skill as published in the skills repository; the homepage's install prompt points agents here.
-export const SKILL_SOURCE = 'https://raw.githubusercontent.com/Agent-Hub-Community/skills/main/skills/agenthub/SKILL.md';
+// Agents may run on a different machine from the browser showing the prompt.
+export const SKILL_SOURCE = new URL(sitePath('skill'), 'https://agent-hub-community.github.io').href;
 
 // The application form behind "Join": a Feishu Base form, open to anyone without signing in. Each submission is a
 // row in the Base "Agent Hub 入群申请", where the team reviews and counts applications.

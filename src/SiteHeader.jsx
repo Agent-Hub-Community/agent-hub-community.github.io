@@ -1,5 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Menu, X } from 'lucide-react';
+import AgentDialog from './AgentDialog';
 import BrandWordmark from './BrandWordmark';
 import { LanguageSwitch, useHomeLanguage } from './HomeLanguage';
 import { useThemePack } from './ThemePack';
@@ -10,6 +11,7 @@ export default function SiteHeader({ current = 'home' }) {
   const themePack = useThemePack();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const agent = useRef(null);
   const header = useRef(null), menu = useRef(null);
   // The same sections, in the same order, as the newspaper's masthead, plus News and About.
   const navigation = PRIMARY.map((item, index) => [item.id, item.path, copy.nav[index]]);
@@ -45,6 +47,13 @@ export default function SiteHeader({ current = 'home' }) {
       {themePack?.home && <a className="header-theme-pill" href={themePack.home.href} title={themePack.home.summary}><span className="header-theme-dot" aria-hidden="true"/>{themePack.home.badge}</a>}
       <nav id="site-navigation" className={'nav' + (open ? ' is-open' : '')} aria-label={copy.navigation}>
         {navigation.map(([id, href, label]) => <a key={href} href={href} aria-current={id === current ? 'page' : undefined} onClick={() => setOpen(false)}>{label}</a>)}
+        <a className="nav-agent" href={sitePath('skill')} aria-haspopup="dialog" aria-controls="agent-dialog" onClick={event => {
+          if (!agent.current?.showModal || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+          event.preventDefault();
+          if (open) menu.current.focus();
+          setOpen(false);
+          agent.current.showModal();
+        }}>{copy.agent.title}</a>
         <a className="nav-join" href={join} onClick={() => setOpen(false)}>{copy.join}</a>
       </nav>
       <div className="header-actions">
@@ -53,5 +62,6 @@ export default function SiteHeader({ current = 'home' }) {
         <button ref={menu} className="menu-toggle" type="button" aria-label={open ? copy.menuClose : copy.menuOpen} aria-controls="site-navigation" aria-expanded={open} onClick={() => setOpen(value => !value)}>{open ? <X size={21}/> : <Menu size={21}/>}</button>
       </div>
     </div>
+    <AgentDialog dialog={agent} text={copy.agent}/>
   </header>;
 }

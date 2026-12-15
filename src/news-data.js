@@ -1,4 +1,4 @@
-import { JOIN_FORM } from './site-map';
+import { JOIN_FORM, sitePath } from './site-map';
 
 export const NEWS_COPY = {
   zh: {
@@ -159,7 +159,7 @@ export const NEWS_ITEMS = [
       summary: '推出面向 Claude Code 与 Codex 的官方 agenthub Skill，并同步开放 llms.txt、Atom 与 JSON Feed。安装后，Agent 可直接检索每日讨论、周报、资料库与群聊黑话。',
       meta: '开源工具 · Agent 原生',
       links: [
-        { label: '查看 SKILL.md', href: '/newspaper/agents/SKILL.md' },
+        { label: '查看 SKILL.md', href: sitePath('skill') },
         { label: 'Skills 仓库', href: 'https://github.com/Agent-Hub-Community/skills', external: true },
       ],
     },
@@ -168,7 +168,7 @@ export const NEWS_ITEMS = [
       summary: 'Install the official agenthub Skill in Claude Code or Codex, or subscribe via llms.txt, Atom, and JSON feeds so your agents can directly search digests, weeklies, the library, and glossary.',
       meta: 'Open Source · Agent-Native',
       links: [
-        { label: 'View SKILL.md', href: '/newspaper/agents/SKILL.md' },
+        { label: 'View SKILL.md', href: sitePath('skill') },
         { label: 'Skills repo', href: 'https://github.com/Agent-Hub-Community/skills', external: true },
       ],
     },
