@@ -1,5 +1,5 @@
 import { ArrowUpRight, Layers, ShieldCheck, Terminal } from 'lucide-react';
-import { ABOUT_COPY, FOUNDERS } from './about-data';
+import { ABOUT_COPY } from './about-data';
 import { useHomeLanguage } from './HomeLanguage';
 
 const ICONS = {
@@ -75,47 +75,6 @@ export default function AboutPage() {
             <p>{item.text}</p>
           </li>)}
         </ul>
-      </section>
-
-      <section className="about-block" id="founders" aria-labelledby="team-heading">
-        <div className="about-section-head">
-          <h2 id="team-heading" className="about-section-heading">{c.teamHeading}</h2>
-          <p className="about-section-sub">{c.teamSub}</p>
-        </div>
-        <div className="about-team">
-          {FOUNDERS.map(person => {
-            const info = person[language];
-            return <article key={person.id} className="founder-card">
-              <a className="founder-portrait" href={person.homepage} target="_blank" rel="noopener noreferrer" aria-label={`${info.name} — ${c.visitHomepage}`}>
-                <img src={person.photo} alt={info.name} width="512" height="512" loading="lazy" decoding="async"/>
-              </a>
-              <div className="founder-info">
-                <div className="founder-head">
-                  <h3>
-                    <a href={person.homepage} target="_blank" rel="noopener noreferrer">
-                      {info.name}
-                      <span className="founder-subname" lang={language === 'zh' ? 'en' : 'zh-CN'}>{info.subname}</span>
-                    </a>
-                  </h3>
-                  <span className="founder-role">{info.role}</span>
-                </div>
-                <p className="founder-affiliation">{info.affiliation}</p>
-                <p className="founder-bio">{info.bio}</p>
-                <div className="founder-links">
-                  <a className="founder-link" href={person.homepage} target="_blank" rel="noopener noreferrer">
-                    {c.visitHomepage}<ArrowUpRight size={14} aria-hidden="true"/>
-                  </a>
-                  {person.scholar && <a className="founder-link" href={person.scholar} target="_blank" rel="noopener noreferrer">
-                    {c.scholarLabel}<ArrowUpRight size={14} aria-hidden="true"/>
-                  </a>}
-                  {person.github && <a className="founder-link" href={person.github} target="_blank" rel="noopener noreferrer">
-                    {c.githubLabel}<ArrowUpRight size={14} aria-hidden="true"/>
-                  </a>}
-                </div>
-              </div>
-            </article>;
-          })}
-        </div>
       </section>
     </div>
 

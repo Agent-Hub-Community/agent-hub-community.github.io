@@ -32,7 +32,7 @@ export const NEWS_COPY = {
     ctaTitle: '和我们一起办下一场活动。',
     ctaPrimary: '填表加入社群',
     ctaPrimaryHref: JOIN_FORM,
-    ctaSecondary: '认识发起人',
+    ctaSecondary: '了解 Agent Hub',
     ctaSecondaryHref: '/about/',
   },
   en: {

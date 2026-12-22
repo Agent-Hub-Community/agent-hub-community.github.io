@@ -12,7 +12,7 @@ export const HOME_COPY = {
       },
       about: {
         title: '关于我们 · Agent Hub',
-        description: '了解 Agent Hub 的社群宣言、运作方式与联合发起人：让做 Agent 的人彼此找到。',
+        description: '了解 Agent Hub 的社群宣言与运作方式：让做 Agent 的人彼此找到。',
       },
     },
     skip: '跳转到主要内容', home: 'Agent Hub 首页', navigation: '模块入口',
@@ -66,7 +66,7 @@ export const HOME_COPY = {
       },
       about: {
         title: 'About · Agent Hub',
-        description: 'Learn about Agent Hub’s manifesto, beliefs, operating principles, and co-founders.',
+        description: 'Learn about Agent Hub’s manifesto, beliefs, and operating principles.',
       },
     },
     skip: 'Skip to main content', home: 'Agent Hub home', navigation: 'Explore Agent Hub',
